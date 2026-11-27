@@ -1,6 +1,6 @@
 # Desempenho no ENADE 2023: presencial × EaD (Engenharia e Saúde)
 
-Código e resultados do TCC *Análise Comparativa do Desempenho Acadêmico entre Modalidades de Ensino em Cursos de
+Código do TCC *Análise Comparativa do Desempenho Acadêmico entre Modalidades de Ensino em Cursos de
 Graduação: um estudo com dados do ENADE nas áreas de Engenharia e Saúde* (UFMA, Engenharia da Computação).
 
 Os microdados do INEP são agrupados e só podem ser ligados pelo código do curso (`CO_CURSO`). Por isso a modalidade
@@ -17,7 +17,7 @@ indicadores de composição do curso. Detalhes e limitações estão no Capítul
 | `src/04_modelos_curso.py` | **modelo principal** (nível do curso, pesos de intercepto aleatório, EP robustos por IES) e robustez; opcional `min_alunos` |
 | `src/03_modelos.py` | modelo misto de dois níveis (REML) e regressões de comparação (requer `statsmodels`) |
 | `src/05_figuras_tabelas.py` | figuras e tabela de composição do texto |
-| `resultados/` | saídas geradas (`*.txt`, `cursos.csv`, `tabela_composicao.csv`, `figuras/`) |
+| `resultados/` | criada ao rodar o pipeline (`*.txt`, `cursos.csv`, `tabela_composicao.csv`, `figuras/`); **não é versionada** |
 
 ## Como reproduzir
 
@@ -31,7 +31,7 @@ indicadores de composição do curso. Detalhes e limitações estão no Capítul
    python src/00_extrai_dados.py caminho/para/microdados_enade_2023.zip
    python run_all.py
    ```
-3. As saídas aparecem em `resultados/`. O arquivo `resultados/estudantes.csv` (≈ 50 MB) é gerado localmente e não é versionado.
+3. As saídas aparecem em `resultados/`, que é gerada localmente e não é versionada (inclui `estudantes.csv`, com cerca de 50 MB).
 
 A execução completa do passo 01 lê o arquivo de notas (~90 MB) e pode levar alguns minutos.
 Se já tiver `resultados/cursos.csv` e `estudantes.csv`, é possível rodar só uma etapa, por exemplo
@@ -55,6 +55,8 @@ Se já tiver `resultados/cursos.csv` e `estudantes.csv`, é possível rodar só 
   descritiva do `02_descritiva_icc.txt`.
 
 ## Onde está cada resultado do texto
+
+Depois de rodar `run_all.py`, cada tabela e figura do texto pode ser conferida assim:
 
 | Texto do TCC | Arquivo em `resultados/` | Rótulo no arquivo |
 |---|---|---|

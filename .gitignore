@@ -1,5 +1,10 @@
-data/raw/
-resultados/
-.venv/
-__pycache__/
-*.pyc
+# Dados e resultados
+/data/raw/
+/resultados/
+
+# Ambiente virtual
+/.venv/
+
+# Arquivos Python
+**/__pycache__/
+*.py[cod]

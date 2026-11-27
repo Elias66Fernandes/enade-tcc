@@ -41,8 +41,8 @@ print(est.groupby(['AREA', 'MOD']).NT_GER.agg(['count', 'mean', 'median', 'std',
 print('\n=== [AMOSTRA AMPLIADA] Por grupo de curso (CO_GRUPO) x modalidade: alunos / cursos / média ===')
 g = est.groupby(['CO_GRUPO', 'MOD']).agg(alunos=('NT_GER', 'size'), cursos=('CO_CURSO', 'nunique'), media=('NT_GER', 'mean')).round(1).unstack()
 print(g.to_string())
-print('\n[AMOSTRA AMPLIADA, citada na Seção 4.2] Assimetria NT_GER:', round(est.NT_GER.skew(), 3), '| curtose:', round(est.NT_GER.kurt(), 3))
-print('[AMOSTRA DE ANALISE, referência] Assimetria NT_GER:', round(ana.NT_GER.skew(), 3), '| curtose:', round(ana.NT_GER.kurt(), 3))
+print('\n[AMOSTRA DE ANALISE, citada na Seção 4.2] Assimetria NT_GER:', round(ana.NT_GER.skew(), 3), '| curtose:', round(ana.NT_GER.kurt(), 3))
+print('[AMOSTRA AMPLIADA, só referência] Assimetria NT_GER:', round(est.NT_GER.skew(), 3), '| curtose:', round(est.NT_GER.kurt(), 3))
 
 def icc_modelo(df, rotulo):
     """Modelo nulo de 2 níveis: NT_GER ~ 1 + (1|curso). (O de 3 níveis com IES não convergiu.)"""

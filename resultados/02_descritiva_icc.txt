@@ -1,4 +1,36 @@
-=== Descritiva (estudante) NT_GER ===
+=== [AMOSTRA DE ANALISE | AREA_COMPARAVEL == 1] Descritiva (estudante) NT_GER  -> Tabela 3 do TCC ===
+estudantes=217985 cursos=6506 IES=1165
+                        count   mean  median    std  min   max
+AREA       MOD                                                
+Engenharia EaD          13127  33.91    32.8  10.68  0.0  88.9
+           Presencial   72903  42.84    41.5  13.80  0.0  94.7
+Saude      EaD          19817  39.22    38.3  13.41  0.0  85.7
+           Presencial  112138  49.07    49.3  14.58  0.0  95.9
+  diferenca EaD - presencial (Engenharia): -8.93
+  diferenca EaD - presencial (Saude): -9.85
+  desvio-padrao total NT_GER (base do d): 14.73
+
+=== [AMOSTRA DE ANALISE] Descritiva (curso: média do curso) -> Figura 1 ===
+                       cursos  media_cursos  dp_cursos  n_mediano  n_max  pequenos_lt10
+AREA       MOD                                                                         
+Engenharia EaD            213         35.03       5.41       18.0   1012             73
+           Presencial    2893         39.69       8.37       17.0    214            781
+Saude      EaD            151         41.64       8.17       29.0   2873             22
+           Presencial    3249         48.93       8.57       26.0    629            366
+
+=== [AMOSTRA DE ANALISE] Categoria administrativa (cursos) -> Tabela 1 ===
+PRIVADA                  0     1
+AREA       MOD                  
+Engenharia EaD           4   209
+           Presencial  859  2034
+Saude      EaD           0   151
+           Presencial  397  2852
+IES com as duas modalidades (Engenharia): 67
+IES com as duas modalidades (Saude): 53
+
+
+=== [AMOSTRA AMPLIADA | Eng+Saude, inclui grupos sem EaD] Descritiva (estudante) NT_GER ===
+(NAO corresponde à Tabela 3; mostrada só para referência do funil de seleção)
                         count   mean  median    std  min   max
 AREA       MOD                                                
 Engenharia EaD          13127  33.91    32.8  10.68  0.0  88.9
@@ -6,15 +38,7 @@ Engenharia EaD          13127  33.91    32.8  10.68  0.0  88.9
 Saude      EaD          19817  39.22    38.3  13.41  0.0  85.7
            Presencial  166463  52.07    52.4  15.23  0.0  99.0
 
-=== Descritiva (curso: média do curso) ===
-                       cursos  media_cursos  dp_cursos  n_mediano  n_max  pequenos_lt10
-AREA       MOD                                                                         
-Engenharia EaD            213         35.03       5.41       18.0   1012             73
-           Presencial    2952         39.76       8.37       17.0    214            789
-Saude      EaD            151         41.64       8.17       29.0   2873             22
-           Presencial    4002         50.25       9.31       29.0    879            384
-
-=== Por área (CO_GRUPO) x modalidade: alunos / cursos / média ===
+=== [AMOSTRA AMPLIADA] Por grupo de curso (CO_GRUPO) x modalidade: alunos / cursos / média ===
           alunos            cursos            media           
 MOD          EaD Presencial    EaD Presencial   EaD Presencial
 CO_GRUPO                                                      
@@ -37,21 +61,15 @@ CO_GRUPO
 6405         NaN     1461.0    NaN       59.0   NaN       44.5
 6411      1240.0     2996.0   16.0      118.0  33.4       44.4
 
-=== Categoria administrativa (cursos) ===
-PRIVADA        0     1
-MOD                   
-EaD            4   360
-Presencial  1491  5463
+[AMOSTRA AMPLIADA, citada na Seção 4.2] Assimetria NT_GER: 0.144 | curtose: -0.557
+[AMOSTRA DE ANALISE, referência] Assimetria NT_GER: 0.2 | curtose: -0.505
 
-IES com as duas modalidades (nas áreas do estudo): 88
-Assimetria NT_GER: 0.144 | curtose: -0.557
-
-=== ICC(1) por ANOVA, agrupando por curso (aproximacao; ignora IES) ===
+=== [AMOSTRA DE ANALISE] ICC(1) por ANOVA, agrupando por curso (aproximacao; ignora IES) ===
 Engenharia: ICC_curso=0.384 | alunos/curso medio=27.7 | DEFF=11.2
 Saude: ICC_curso=0.334 | alunos/curso medio=38.8 | DEFF=13.6
 Conjunto: ICC_curso=0.378 | DEFF=13.3
 Conjunto, agrupando por IES: ICC_IES=0.189
 
-=== ICC (modelo nulo, REML) ===
-[Engenharia (areas comparaveis)] n=86030 cursos=3106 | tau2_curso=60.8 s2_e=116.5 | ICC_curso=0.343 | m_medio=27.7 DEFF=10.2 | conv=True (2s)
-[Saude (areas comparaveis)] n=131955 cursos=3400 | tau2_curso=67.5 s2_e=146.8 | ICC_curso=0.315 | m_medio=38.8 DEFF=12.9 | conv=True (2s)
+=== [AMOSTRA DE ANALISE] ICC (modelo nulo, REML) -> Seção 4.3 ===
+[Engenharia (areas comparaveis)] n=86030 cursos=3106 | tau2_curso=60.8 s2_e=116.5 | ICC_curso=0.343 | m_medio=27.7 DEFF=10.2 | conv=True (3s)
+[Saude (areas comparaveis)] n=131955 cursos=3400 | tau2_curso=67.5 s2_e=146.8 | ICC_curso=0.315 | m_medio=38.8 DEFF=12.9 | conv=True (3s)

@@ -3,7 +3,13 @@ Como a modalidade é atributo do CURSO, o efeito é estimado sobre as médias do
   media_curso_j = b0 + b1*EaD_j + g*G_j + c*Z_j + (u_j + e_j)
 com pesos = 1/(tau2 + s2/n_j) (equivale a interceptos aleatórios de curso, tau2 e s2 por momentos)
 e erros-padrão robustos agrupados por IES (CR1, t com G-1 gl).  Também: pesos n_j (= OLS de alunos) e pesos iguais.
-Uso: python -I 04_modelos_curso.py <pasta_com_estudantes.csv> [min_alunos]   (min_alunos: exclui cursos menores)"""
+Uso: python -I 04_modelos_curso.py <pasta_com_estudantes.csv> [min_alunos]   (min_alunos: exclui cursos menores)
+
+Correspondência com o texto do TCC:
+  (i) a (v)  = linhas das Tabelas 4 e 5 (amostra completa) e da Tabela 7 (min_alunos=10);
+  'FGLS (int. aleatorio)' = modelo principal (coluna Interc. da Tabela 6);
+  'peso n (=OLS aluno)' e 'peso igual' = colunas Peso n e Igual da Tabela 6;
+  '[curso, bruto]' = linha 'Diferença bruta entre médias de cursos' da Tabela 9."""
 import sys, numpy as np, pandas as pd
 from scipy import stats
 out = sys.argv[1]
@@ -65,12 +71,12 @@ def roda(rotulo, c, cols_cat, cols_num, fe_ies=False):
 
 for area in ['Engenharia', 'Saude']:
     d = e[e.AREA == area]; c = tabela_cursos(d)
-    print(f'\n##### {area}: alunos={len(d)} cursos={len(c)} IES={c.IES.nunique()}')
-    roda('M(ii)  EaD + area', c, ['GRUPO'], [])
-    roda('M(iii) + privada/org/regiao + composicao', c, ['GRUPO', 'ORG', 'REG'], ['PRIV'] + COMP)
-    roda('so privadas (M iii)', c[c.PRIV == 1], ['GRUPO', 'ORG', 'REG'], COMP)
+    print(f'\n##### {area}: alunos={len(d)} cursos={len(c)} IES={c.IES.nunique()}  (amostra de analise: AREA_COMPARAVEL == 1)')
+    roda('(i) modalidade + grupo de curso', c, ['GRUPO'], [])
+    roda('(ii) todos os controles (privada/org/regiao + composicao)', c, ['GRUPO', 'ORG', 'REG'], ['PRIV'] + COMP)
+    roda('(iii) somente IES privadas (controles de (ii))', c[c.PRIV == 1], ['GRUPO', 'ORG', 'REG'], COMP)
     ies2 = c.groupby('IES').EAD.nunique(); m = c[c.IES.isin(ies2[ies2 == 2].index)]
-    roda(f'dentro da IES (FE, {m.IES.nunique()} IES)', m, ['GRUPO'], [], fe_ies=True)
-    roda(f'dentro da IES + composicao', m, ['GRUPO'], COMP, fe_ies=True)
+    roda(f'(iv) dentro da mesma IES (FE, {m.IES.nunique()} IES)', m, ['GRUPO'], [], fe_ies=True)
+    roda(f'(v) dentro da mesma IES + composicao', m, ['GRUPO'], COMP, fe_ies=True)
     a, b = c[c.EAD == 1].y, c[c.EAD == 0].y
     print(f'[curso, bruto] dif={a.mean() - b.mean():.2f} Welch p={stats.ttest_ind(a, b, equal_var=False).pvalue:.3g} MWU p={stats.mannwhitneyu(a, b).pvalue:.3g}')

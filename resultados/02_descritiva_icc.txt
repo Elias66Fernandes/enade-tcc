@@ -71,5 +71,5 @@ Conjunto: ICC_curso=0.378 | DEFF=13.3
 Conjunto, agrupando por IES: ICC_IES=0.189
 
 === [AMOSTRA DE ANALISE] ICC (modelo nulo, REML) -> Seção 4.3 ===
-[Engenharia (areas comparaveis)] n=86030 cursos=3106 | tau2_curso=60.8 s2_e=116.5 | ICC_curso=0.343 | m_medio=27.7 DEFF=10.2 | conv=True (3s)
-[Saude (areas comparaveis)] n=131955 cursos=3400 | tau2_curso=67.5 s2_e=146.8 | ICC_curso=0.315 | m_medio=38.8 DEFF=12.9 | conv=True (3s)
+[Engenharia (areas comparaveis)] n=86030 cursos=3106 | tau2_curso=60.8 s2_e=116.5 | ICC_curso=0.343 | m_medio=27.7 DEFF=10.2 | conv=True (2s)
+[Saude (areas comparaveis)] n=131955 cursos=3400 | tau2_curso=67.5 s2_e=146.8 | ICC_curso=0.315 | m_medio=38.8 DEFF=12.9 | conv=True (2s)

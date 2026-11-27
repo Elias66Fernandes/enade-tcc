@@ -1,5 +1,5 @@
 data/raw/
-resultados/estudantes.csv
+resultados/
 .venv/
 __pycache__/
 *.pyc

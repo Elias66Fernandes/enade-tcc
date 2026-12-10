@@ -1,5 +1,5 @@
 """Roda o pipeline completo. Uso: python run_all.py   (dados já extraídos em data/raw)
-Etapas: 01 base -> 02 descritiva/ICC -> 04 modelo principal -> 04 (cursos >= 10 alunos) -> 03 modelo misto -> 05 figuras.
+Etapas: 01 base -> 02 descritiva/ICC -> 04 modelo principal -> 04 (cursos >= 10 alunos) -> 03 modelo misto -> 05 figuras -> 06 figuras complementares.
 Saídas em resultados/."""
 import subprocess, sys
 from pathlib import Path
@@ -25,4 +25,5 @@ etapa('04_modelos_curso.py', res, log='04_modelos_curso.txt')
 etapa('04_modelos_curso.py', res, 10, log='04_modelos_curso_min10.txt')
 etapa('03_modelos.py', res, log='03_modelos.txt')
 etapa('05_figuras_tabelas.py', res)
+etapa('06_figuras_complementares.py', res)
 print('\nConcluído. Veja a pasta resultados/.')

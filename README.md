@@ -16,7 +16,8 @@ indicadores de composição do curso. Detalhes e limitações estão no Capítul
 | `src/02_descritiva_icc.py` | estatística descritiva (amostra de análise e ampliada, rotuladas), ICC e efeito de delineamento |
 | `src/04_modelos_curso.py` | **modelo principal** (nível do curso, pesos de intercepto aleatório, EP robustos por IES) e robustez; opcional `min_alunos` |
 | `src/03_modelos.py` | modelo misto de dois níveis (REML) e regressões de comparação (requer `statsmodels`) |
-| `src/05_figuras_tabelas.py` | figuras e tabela de composição do texto |
+| `src/05_figuras_tabelas.py` | boxplot e gráfico de floresta (Figuras 5 e 7) e tabela de composição |
+| `src/06_figuras_complementares.py` | Figuras 1, 2, 3, 4 e 6 (matrículas, fluxograma, hierarquia, perfil dos cursos, ponderações) |
 | `resultados/` | criada ao rodar o pipeline (`*.txt`, `cursos.csv`, `tabela_composicao.csv`, `figuras/`); **não é versionada** |
 
 ## Como reproduzir
@@ -69,7 +70,13 @@ Depois de rodar `run_all.py`, cada tabela e figura do texto pode ser conferida a
 | Tabela 7 (cursos com 10 ou mais estudantes) | `04_modelos_curso_min10.txt` | linhas `(i)` a `(v)`, `FGLS` |
 | Tabela 8 (modelo misto) | `03_modelos.txt` | `(i) misto`, `(ii) misto`, `(iii) misto` |
 | Tabela 9 (sem ajuste) | `03_modelos.txt` e `04_modelos_curso.txt` | `[ingenuo ...]`, `[curso, bruto]`, `OLS cluster ... MQO aluno` |
-| Figuras 1 e 2 | `figuras/` | gerados por `05_figuras_tabelas.py` |
+| Figura 1 (matrículas 2014 e 2024) | `figuras/fig_matriculas.png` | `06_figuras_complementares.py`; dados do Censo da Educação Superior 2024 (INEP), não dos microdados |
+| Figura 2 (seleção da amostra) | `figuras/fig_fluxograma_amostra.png` | `06_figuras_complementares.py`, a partir de `01_base.txt` |
+| Figura 3 (estrutura hierárquica) | `figuras/fig_hierarquia.png` | `06_figuras_complementares.py` (diagrama ilustrativo) |
+| Figura 4 (perfil dos cursos) | `figuras/fig_perfil_cursos.png` | `06_figuras_complementares.py`, a partir de `tabela_composicao.csv` |
+| Figura 5 (boxplot das médias dos cursos) | `figuras/fig_boxplot_cursos.png` | `05_figuras_tabelas.py` |
+| Figura 6 (ponderações) | `figuras/fig_ponderacao.png` | `06_figuras_complementares.py`, a partir de `04_modelos_curso.txt` |
+| Figura 7 (modelo principal) | `figuras/fig_forest_modelo.png` | `05_figuras_tabelas.py` |
 
 Exemplo: a diferença EaD - presencial com todos os controles, linha `(ii)` de `04_modelos_curso.txt`, é 0,02 ponto
 em Engenharia e -0,92 ponto em Saúde, como nas Tabelas 4 e 5.
